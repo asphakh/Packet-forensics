@@ -1,5 +1,4 @@
-return Response(
-        output.getvalue(),"""
+"""
 app.py
 Flask web interface for the Packet Forensics & Plaintext Credential Leak Analyzer.
 Automatically initializes SQLite tables and creates templates/ and static/ assets
@@ -628,6 +627,8 @@ def export_csv(analysis_id: int):
         )
 
     csv_filename = f"forensics_report_{analysis_id}_{analysis['engine']}.csv"
+    return Response(
+        output.getvalue(),
         mimetype="text/csv",
         headers={"Content-Disposition": f"attachment; filename={csv_filename}"},
     )
